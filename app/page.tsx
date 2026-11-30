@@ -25,7 +25,7 @@ export default async function HomePage() {
               Claudvia is being built around useful software, digital products, developer tools, and technology infrastructure that can grow with the needs of the people who use it.
             </p>
             <div className="button-row">
-              <Link className="button button--light" href="/about">Discover Claudvia <span aria-hidden="true">↗</span></Link>
+              <Link className="button button--light" href="/about">Discover Claudvia <span aria-hidden="true">→</span></Link>
               <Link className="button button--quiet" href="/ecosystem">Explore the ecosystem</Link>
             </div>
             <p className="hero__note">Early-stage development · Current availability is stated openly</p>
@@ -84,7 +84,6 @@ export default async function HomePage() {
       <section className="section">
         <div className="container ecosystem-preview">
           <div className="ecosystem-preview__copy">
-            <div className="ecosystem-preview__image" role="img" aria-label="Close-up view of modern technology hardware" />
             <p className="eyebrow">The ecosystem</p>
             <h2>Start with the foundation.<br /><span>Expand with purpose.</span></h2>
             <p>Claudvia’s longer-term direction includes software, developer tooling, APIs, and infrastructure. Each area will be described clearly as it moves from research to active development and, if ready, public availability.</p>

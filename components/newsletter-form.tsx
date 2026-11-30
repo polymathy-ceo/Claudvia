@@ -61,11 +61,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
-  if (!subscriptionChecked) {
-    return null;
-  }
-
-  if (subscribed) {
+  if (subscriptionChecked && subscribed) {
     return (
       <p className="form-message form-message--success" role="status">
         You're already on the list. Thank you for staying connected with Claudvia.

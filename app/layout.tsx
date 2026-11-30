@@ -36,6 +36,8 @@ export const metadata: Metadata = {
 
   applicationName: "Claudvia",
 
+  keywords: ["Claudvia", "technology venture", "software", "developer tools", "digital products"],
+
   verification: {
     google: "9aiwWr6tCKm6_F2ccTjWxjPldItJLDQn49wO7aOXKQA"
   },

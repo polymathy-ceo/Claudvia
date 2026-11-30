@@ -16,11 +16,11 @@ export function SiteFooter() {
           <Link href="/ecosystem">Ecosystem status</Link>
           <Link href="/updates">Company updates</Link>
           <Link href="/docs">Documentation</Link>
+          <Link href="/docs/updates-subscriptions">Email subscriptions</Link>
         </div>
         <div className="site-footer__links">
           <span className="eyebrow">Get in touch</span>
           <Link href="/contact">Contact and inquiries</Link>
-          <Link href="/docs/updates-subscriptions">Email subscriptions</Link>
           <Link href="/privacy">Privacy overview</Link>
         </div>
       </div>

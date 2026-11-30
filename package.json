@@ -8,7 +8,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "send:update": "tsx scripts/send-update.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "send:security": "tsx scripts/send-security-update.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
