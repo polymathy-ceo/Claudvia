@@ -19,7 +19,7 @@ export default async function HomePage() {
         <div className="hero__grid" aria-hidden="true" />
         <div className="container hero__content">
           <div className="hero__copy">
-            <p className="eyebrow eyebrow--line"><span className="status-dot" /> An independent technology venture</p>
+            <p className="eyebrow">An independent technology venture</p>
             <h1>Technology built with <span>intent.</span></h1>
             <p className="hero__description">
               Claudvia is being built around useful software, digital products, developer tools, and technology infrastructure that can grow with the needs of the people who use it.
@@ -28,24 +28,16 @@ export default async function HomePage() {
               <Link className="button button--light" href="/about">Discover Claudvia <span aria-hidden="true">→</span></Link>
               <Link className="button button--quiet" href="/ecosystem">Explore the ecosystem</Link>
             </div>
-            <p className="hero__note">Early-stage development · Current availability is stated openly</p>
+            <p className="hero__note">Early-stage development. We state openly what is available today.</p>
           </div>
           <div className="hero__visual" aria-label="Abstract geometric Claudvia emblem" role="img">
-            <div className="orbit orbit--one" />
-            <div className="orbit orbit--two" />
-            <div className="orbit orbit--three" />
             <div className="hero__monogram">
               <svg viewBox="0 0 180 180" aria-hidden="true">
                 <path d="M117 27H69L35 61V119L69 153H117" />
                 <path d="M72 46 108 134 151 45" />
               </svg>
             </div>
-            <span className="visual-caption">C / V — Geometric identity</span>
           </div>
-        </div>
-        <div className="container hero__bottomline">
-          <span>01 / A foundation for what comes next</span>
-          <span>Built Beyond Limits.</span>
         </div>
       </section>
 
