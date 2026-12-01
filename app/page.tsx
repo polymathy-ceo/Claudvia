@@ -30,13 +30,32 @@ export default async function HomePage() {
             </div>
             <p className="hero__note">Early-stage development. We state openly what is available today.</p>
           </div>
-          <div className="hero__visual" aria-label="Abstract geometric Claudvia emblem" role="img">
-            <div className="hero__monogram">
-              <svg viewBox="0 0 180 180" aria-hidden="true">
-                <path d="M117 27H69L35 61V119L69 153H117" />
-                <path d="M72 46 108 134 151 45" />
-              </svg>
-            </div>
+          <div className="hero__visual" role="img" aria-label="Claudvia mark at the centre of four connected nodes">
+            <svg viewBox="0 0 400 400" className="hero-art" aria-hidden="true">
+              <defs>
+                <pattern id="hero-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.10)" /></pattern>
+                <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#2638ff" stopOpacity=".55" /><stop offset="1" stopColor="#2638ff" stopOpacity="0" /></radialGradient>
+              </defs>
+              <rect width="400" height="400" rx="28" fill="#0c1026" />
+              <rect width="400" height="400" rx="28" fill="url(#hero-dots)" />
+              <circle cx="200" cy="200" r="170" fill="url(#hero-glow)" />
+              <circle className="hero-art__ring" cx="200" cy="200" r="128" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="1" strokeDasharray="3 9" />
+              <g className="hero-art__lines" fill="none" stroke="#7f8dff" strokeWidth="2" strokeLinecap="round">
+                <path d="M200 200 L92 92" /><path d="M200 200 L308 92" /><path d="M200 200 L92 308" /><path d="M200 200 L308 308" />
+              </g>
+              <g fill="#0c1026" stroke="#ffffff" strokeWidth="2">
+                <rect className="hero-art__node hero-art__node--1" x="64" y="64" width="56" height="56" rx="14" />
+                <rect className="hero-art__node hero-art__node--2" x="280" y="64" width="56" height="56" rx="14" />
+                <rect className="hero-art__node hero-art__node--3" x="64" y="280" width="56" height="56" rx="14" />
+                <rect className="hero-art__node hero-art__node--4" x="280" y="280" width="56" height="56" rx="14" />
+              </g>
+              <g fill="#7f8dff"><circle cx="92" cy="92" r="5" /><circle cx="308" cy="92" r="5" /><circle cx="92" cy="308" r="5" /><circle cx="308" cy="308" r="5" /></g>
+              <circle className="hero-art__pulse" cx="200" cy="200" r="64" fill="none" stroke="#2638ff" strokeWidth="2" />
+              <polygon points="168,136 232,136 264,168 264,232 232,264 168,264 136,232 136,168" fill="#2638ff" />
+              <g transform="translate(200 200) scale(.5) translate(-90 -90)" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter">
+                <path d="M117 27H69L35 61V119L69 153H117" /><path d="M72 46 108 134 151 45" />
+              </g>
+            </svg>
           </div>
         </div>
       </section>
