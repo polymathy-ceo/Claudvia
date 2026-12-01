@@ -1196,30 +1196,78 @@ h2 { font-weight: 650; }
 .page-hero.account-page { padding-bottom: clamp(56px, 7vw, 96px); }
 .page-hero .eyebrow, .site-footer .eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; }
 
-/* ===== Hero mark: never clipped, smaller on narrow screens ===== */
+/* ===== Hero visual: translucent fluid glass, no box, no card ===== */
 .hero__content > * { min-width: 0; }
-.hero__visual { width: min(100%, 360px); }
-@media (max-width: 1020px) {
-  .hero__content { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .hero h1 { max-width: none; font-size: clamp(46px, 11vw, 96px); }
-  .hero__visual { width: 160px; justify-self: start; margin: 0; }
-}
+.hero__visual.hero-glass { position: relative; width: min(100%, 560px); aspect-ratio: 1; justify-self: end; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; pointer-events: none; perspective: 1200px; contain: layout style; }
+.hero-glass__glow { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(88, 118, 255, .26), rgba(170, 196, 255, .12) 55%, transparent 100%); animation: glass-breathe 11s ease-in-out infinite; }
+.glass { position: absolute; display: block; will-change: transform; }
 
-/* ===== Hero illustration (animated) ===== */
-.hero__visual { width: min(100%, 440px); aspect-ratio: 1; justify-self: end; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(12, 16, 38, .45); }
-.hero-art { display: block; width: 100%; height: 100%; }
-.hero-art__lines path { stroke-dasharray: 6 10; animation: hero-flow 1.6s linear infinite; }
-.hero-art__ring { transform-origin: 200px 200px; animation: hero-spin 70s linear infinite; }
-.hero-art__pulse { transform-origin: 200px 200px; animation: hero-pulse 3.2s ease-out infinite; }
-.hero-art__node { animation: hero-node 4s ease-in-out infinite; }
-.hero-art__node--2 { animation-delay: 1s; } .hero-art__node--4 { animation-delay: 2s; } .hero-art__node--3 { animation-delay: 3s; }
-@keyframes hero-flow { to { stroke-dashoffset: -32; } }
-@keyframes hero-spin { to { transform: rotate(360deg); } }
-@keyframes hero-pulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
-@keyframes hero-node { 0%, 100% { stroke: #ffffff; } 50% { stroke: #7f8dff; } }
+/* Main flowing body: a frosted, refractive mass whose outline slowly morphs */
+.glass--body { inset: 16% 14% 14% 16%; border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%;
+  background:
+    radial-gradient(120% 90% at 28% 20%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, 0) 46%),
+    radial-gradient(90% 70% at 78% 82%, rgba(38, 56, 255, .34) 0, rgba(38, 56, 255, 0) 62%),
+    linear-gradient(140deg, rgba(255, 255, 255, .78), rgba(196, 218, 255, .46) 48%, rgba(92, 122, 255, .3));
+  box-shadow: inset 14px 18px 36px rgba(255, 255, 255, .9), inset -22px -26px 48px rgba(38, 56, 255, .2), 0 50px 90px -48px rgba(38, 56, 255, .5);
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  animation: glass-morph 18s ease-in-out infinite, glass-float 12s ease-in-out infinite; }
+
+/* Flowing ribbon: a translucent band that wraps the body */
+.glass--ribbon { inset: 6% 4% 20% 8%; border-radius: 50%; transform: rotateX(64deg) rotateZ(-18deg);
+  background: conic-gradient(from 20deg, rgba(255, 255, 255, .95), rgba(190, 214, 255, .35) 22%, rgba(38, 56, 255, .42) 46%, rgba(255, 255, 255, .85) 68%, rgba(150, 180, 255, .3) 86%, rgba(255, 255, 255, .95));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 34px), #000 calc(100% - 33px), #000 calc(100% - 8px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 34px), #000 calc(100% - 33px), #000 calc(100% - 8px), transparent 100%);
+  filter: drop-shadow(0 12px 22px rgba(38, 56, 255, .22));
+  animation: ribbon-turn 32s linear infinite; }
+
+/* A second, thinner ring on a different plane for depth */
+.glass--ring { inset: 22% 10% 8% 20%; border-radius: 50%; transform: rotateX(70deg) rotateZ(38deg); opacity: .8;
+  background: conic-gradient(from 200deg, rgba(255, 255, 255, .9), rgba(120, 152, 255, .38), rgba(255, 255, 255, .9), rgba(190, 214, 255, .3), rgba(255, 255, 255, .9));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 19px), #000 calc(100% - 6px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 20px), #000 calc(100% - 19px), #000 calc(100% - 6px), transparent 100%);
+  animation: ribbon-turn-rev 44s linear infinite; }
+
+/* Small glass droplets drifting at different speeds */
+.glass--orb { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, .85) 14%, rgba(200, 220, 255, .5) 46%, rgba(70, 100, 255, .3) 100%); box-shadow: inset -6px -8px 14px rgba(38, 56, 255, .22), inset 5px 6px 10px rgba(255, 255, 255, .9), 0 18px 30px -16px rgba(38, 56, 255, .45); }
+.glass--orb-a { width: 15%; height: 15%; left: 8%; top: 30%; animation: orb-drift 13s ease-in-out infinite; }
+.glass--orb-b { width: 9%; height: 9%; right: 10%; top: 18%; animation: orb-drift 10s ease-in-out -3s infinite reverse; }
+.glass--orb-c { width: 6%; height: 6%; right: 22%; bottom: 14%; animation: orb-drift 9s ease-in-out -5s infinite; }
+
+@keyframes glass-morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%; transform: rotate(0deg); }
+  33% { border-radius: 46% 54% 40% 60% / 58% 42% 58% 42%; transform: rotate(6deg); }
+  66% { border-radius: 52% 48% 60% 40% / 42% 58% 46% 54%; transform: rotate(-5deg); }
+}
+@keyframes glass-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+@keyframes glass-breathe { 0%, 100% { opacity: .85; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+@keyframes ribbon-turn { to { transform: rotateX(64deg) rotateZ(342deg); } }
+@keyframes ribbon-turn-rev { to { transform: rotateX(70deg) rotateZ(-322deg); } }
+@keyframes orb-drift { 0%, 100% { translate: 0 0; } 50% { translate: 10px -18px; } }
+
+/* Tablet and phone: the glass sits below the text and never covers it */
 @media (max-width: 1020px) {
-  .hero__visual { width: min(100%, 360px); justify-self: start; }
+  .hero__content { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero h1 { max-width: none; font-size: clamp(46px, 11vw, 96px); }
+  .hero__visual.hero-glass { width: min(86vw, 420px); justify-self: center; margin: -8px 0 -24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-art__lines path, .hero-art__ring, .hero-art__pulse, .hero-art__node { animation: none; }
+  .hero-glass__glow, .glass { animation: none !important; }
 }
+
+/* ===== Brand intro (CSS only) =====
+   Plays once per browser tab. The page underneath is already rendered, so the intro never waits for the network,
+   and it removes itself on a fixed timeline even if scripts fail. */
+.cv-intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: var(--paper); pointer-events: auto; animation: cv-intro-exit .6s cubic-bezier(.4, 0, .2, 1) 2.4s forwards; }
+html[data-intro="skip"] .cv-intro { display: none; }
+.cv-intro__inner { text-align: center; }
+.cv-intro__word { margin: 0; padding-left: .32em; color: var(--ink); font-family: var(--font-display); font-size: clamp(34px, 9.5vw, 76px); font-weight: 700; letter-spacing: .32em; line-height: 1; opacity: 0; animation: cv-word 2.1s cubic-bezier(.22, .61, .36, 1) .2s forwards; }
+.cv-intro__tag { margin: 18px 0 0; color: #3b4058; font-size: clamp(14px, 3.6vw, 20px); letter-spacing: .04em; }
+.cv-intro__tag span { display: inline-block; clip-path: inset(0 100% 0 0); animation: cv-reveal 1s cubic-bezier(.4, 0, .2, 1) 1.15s forwards; }
+@keyframes cv-word {
+  0% { opacity: 0; transform: scale(.9); filter: blur(6px); }
+  40% { opacity: 1; transform: scale(1.06); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes cv-reveal { to { clip-path: inset(0 0 0 0); } }
+@keyframes cv-intro-exit { to { opacity: 0; visibility: hidden; transform: scale(1.02); pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) { .cv-intro { display: none; } }

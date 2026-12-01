@@ -88,7 +88,7 @@ export default function RootLayout({
   children
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${hanken.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${hanken.variable}`} suppressHydrationWarning>
       <body>
         <script
           id="claudvia-organization-schema"
@@ -97,6 +97,21 @@ export default function RootLayout({
             __html: JSON.stringify(organizationSchema)
           }}
         />
+
+        <script
+          id="claudvia-intro-gate"
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r||sessionStorage.getItem('cv-intro')){d.setAttribute('data-intro','skip')}else{sessionStorage.setItem('cv-intro','1')}}catch(e){d.setAttribute('data-intro','skip')}})();"
+          }}
+        />
+
+        <div className="cv-intro" aria-hidden="true">
+          <div className="cv-intro__inner">
+            <p className="cv-intro__word">CLAUDVIA</p>
+            <p className="cv-intro__tag"><span>Built Beyond Limits.</span></p>
+          </div>
+        </div>
 
         <a className="skip-link" href="#main-content">
           Skip to content
