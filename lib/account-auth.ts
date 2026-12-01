@@ -181,7 +181,7 @@ export async function createOrRefreshPendingAccount(input: {
   const rows = await sql.query(
     `INSERT INTO claudvia_accounts
       (id, name, email, password_hash, security_email_opt_in, security_email_opt_in_at, created_at, updated_at)
-     VALUES ($1,$2,$3,$4,$5,CASE WHEN $5 THEN $6 ELSE NULL END,$6,$6)
+     VALUES ($1,$2,$3,$4,$5::boolean,CASE WHEN $5::boolean THEN $6::bigint ELSE NULL END,$6::bigint,$6::bigint)
      ON CONFLICT (email) DO UPDATE SET
        name = EXCLUDED.name,
        password_hash = EXCLUDED.password_hash,
@@ -398,7 +398,7 @@ export async function getCurrentAccount(): Promise<PublicAccount | null> {
 export async function setSecurityEmailPreference(accountId: string, enabled: boolean): Promise<void> {
   const sql = await database();
   await sql.query(
-    "UPDATE claudvia_accounts SET security_email_opt_in=$2, security_email_opt_in_at=CASE WHEN $2 THEN $3 ELSE security_email_opt_in_at END, updated_at=$3 WHERE id=$1 AND email_verified_at IS NOT NULL",
+    "UPDATE claudvia_accounts SET security_email_opt_in=$2::boolean, security_email_opt_in_at=CASE WHEN $2::boolean THEN $3::bigint ELSE security_email_opt_in_at END, updated_at=$3::bigint WHERE id=$1 AND email_verified_at IS NOT NULL",
     [accountId, enabled, Date.now()]
   );
 }
