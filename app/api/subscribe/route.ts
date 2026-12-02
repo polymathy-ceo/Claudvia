@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   if (!isValidEmail(email)) return jsonError("Enter a valid email address.", 400);
   if (!consent) return jsonError("Please agree to receive Claudvia company updates by email.", 400);
   if (!isEmailConfigured()) {
-    return jsonError("Email confirmation is not configured yet, so subscriptions are not being collected. Please try again later.", 503);
+    return jsonError("We could not send the confirmation email right now. Please try again in a few minutes.", 503);
   }
 
   try {

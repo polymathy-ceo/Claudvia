@@ -28,19 +28,30 @@ The local JSON store appears under `data/` after the first subscription-related 
 
 ## Email delivery
 
-Newsletter confirmation and contact delivery are intentionally not presented as live until SMTP has been configured. Fill the SMTP values in `.env.local` using a mail service you are authorized to use. Keep all credentials on the server and never put them in a `NEXT_PUBLIC_` variable. `APP_BASE_URL` must match the site origin used in confirmation links.
+Email goes out through Brevo's transactional API. Set `BREVO_API_KEY` and `EMAIL_FROM` (a sender address verified in Brevo) on the server, plus `CONTACT_EMAIL` for the contact form and `APP_BASE_URL` for links in emails. Keep every credential on the server and never put one in a `NEXT_PUBLIC_` variable.
 
-The newsletter form returns a clear configuration message when email delivery is not configured. Do not collect public subscriptions until delivery is ready.
+## Production requirements
 
-## Production requirements — do not deploy yet without these
+1. `CLAUDVIA_DATABASE_URL` pointing to a PostgreSQL database.
+2. `CLAUDVIA_TOKEN_SECRET` and `CLAUDVIA_RATE_LIMIT_SECRET`, long random values (at least 32 characters each).
+3. `BREVO_API_KEY`, `EMAIL_FROM`, `CONTACT_EMAIL`, `APP_BASE_URL` and `NEXT_PUBLIC_SITE_URL`.
+4. `CLAUDVIA_ADMIN_EMAIL` and `CLAUDVIA_ADMIN_PASSWORD_HASH` for the private admin.
 
-1. Set `CLAUDVIA_DATABASE_URL` to a persistent PostgreSQL database and configure SSL as required by that provider.
-2. Set `CLAUDVIA_TOKEN_SECRET` and `CLAUDVIA_RATE_LIMIT_SECRET` to long random values (at least 32 characters each).
-3. Configure SMTP, `EMAIL_FROM`, `CONTACT_EMAIL`, `APP_BASE_URL`, and `NEXT_PUBLIC_SITE_URL`.
-4. Review the chosen hosting/database/email providers' current free-tier, commercial-use, data-retention, and sending limits before launch.
-5. Set the real production URL only after a domain/host has been chosen. No domain has been assumed or purchased.
+Production startup fails closed if the database or token secret is missing.
 
-Production startup fails closed if the persistent database or token secret is missing. This avoids silently losing subscriptions in ephemeral serverless storage.
+## Email campaigns (admin)
+
+`/admin/campaigns` is a private composer for emails to confirmed newsletter subscribers. Campaigns are never published on the website, and they are separate from public company updates.
+
+- Recipients are only subscribers with status `active`. Pending and unsubscribed addresses and account holders are never included.
+- Preview (desktop and mobile), a test email to `CLAUDVIA_ADMIN_EMAIL`, saved drafts, a recipient count and a typed `SEND` confirmation come before any real send.
+- A campaign locks atomically when sending starts, so it can only be sent once. Each recipient is claimed once, so retries and resumes never email anyone twice. Someone who unsubscribes mid-send is skipped.
+- Every email has a personal unsubscribe link and `List-Unsubscribe` one-click headers.
+- Delivery figures come from our send log and, where the Brevo key permits, Brevo's tagged report.
+
+## Policy versions
+
+`lib/policies.ts` holds `TERMS_VERSION` and `PRIVACY_VERSION`. Change them when the Terms or Privacy Policy change. Signup stores the versions accepted and the timestamps.
 
 ## Content updates
 
@@ -63,4 +74,4 @@ npm run typecheck
 npm run build
 ```
 
-No deployment is configured by this repository. No production service is claimed to be live.
+

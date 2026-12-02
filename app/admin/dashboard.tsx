@@ -241,7 +241,10 @@ export default function AdminDashboard() {
     <main className="admin-shell">
       <div className="admin-top">
         <a className="admin-brand" href="/">CLAUDVIA</a>
-        <button className="admin-logout" onClick={logout}>Sign out</button>
+        <div className="admin-top-actions">
+          <a className="admin-logout" href="/admin/campaigns">Email campaigns</a>
+          <button className="admin-logout" onClick={logout}>Sign out</button>
+        </div>
       </div>
 
       <header className="admin-heading">
@@ -387,6 +390,7 @@ export default function AdminDashboard() {
                 className="button button--quiet"
                 type="submit"
                 disabled={busy || uploading}
+                aria-busy={busy}
               >
                 {busy ? "Saving…" : "Save draft"}
               </button>
@@ -395,6 +399,7 @@ export default function AdminDashboard() {
                 className="button button--light"
                 type="button"
                 disabled={busy || uploading}
+                aria-busy={busy}
                 onClick={() => {
                   const formElement = document.getElementById("update-editor") as HTMLFormElement | null;
 

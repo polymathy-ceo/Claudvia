@@ -95,7 +95,7 @@ export function NewsletterForm({ compact = false }: { compact?: boolean }) {
           value={email}
         />
 
-        <button className="button button--light" disabled={busy} type="submit">
+        <button className="button button--light" disabled={busy} aria-busy={busy} type="submit">
           {busy ? "Submitting…" : "Get updates"}
         </button>
       </div>

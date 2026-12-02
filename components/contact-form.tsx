@@ -63,9 +63,9 @@ export function ContactForm() {
         <label htmlFor="contact-website">Leave this field empty</label>
         <input autoComplete="off" id="contact-website" onChange={(event) => setWebsite(event.target.value)} tabIndex={-1} value={website} />
       </div>
-      <button className="button button--light" disabled={busy} type="submit">{busy ? "Sending…" : "Send inquiry"}</button>
+      <button className="button button--light" disabled={busy} aria-busy={busy} type="submit">{busy ? "Sending…" : "Send inquiry"}</button>
       {feedback ? <p className="form-message" role="status">{feedback}</p> : null}
-      <p className="fine-print">This form can deliver messages once the site owner configures a destination inbox and SMTP delivery.</p>
+      <p className="fine-print">We use your details only to reply. See our <a href="/privacy">Privacy Policy</a>.</p>
     </form>
   );
 }

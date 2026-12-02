@@ -24,6 +24,7 @@ import {
   verifyAccountByLink,
   verifyAccountPassword,
 } from "@/lib/account-auth";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/policies";
 import { getStore } from "@/lib/store";
 import { createRateLimitBucket, getClientIp, isValidEmail } from "@/lib/security";
 
@@ -96,17 +97,29 @@ async function signup(request: NextRequest) {
   const email = text(body.email).toLowerCase();
   const password = typeof body.password === "string" ? body.password : "";
   const securityEmailOptIn = body.securityEmailOptIn === true;
+  const acceptTerms = body.acceptTerms === true;
+  const acknowledgePrivacy = body.acknowledgePrivacy === true;
+  const shownTermsVersion = text(body.termsVersion);
+  const shownPrivacyVersion = text(body.privacyVersion);
 
   if (name.length < 1 || name.length > 80) return error("Enter a name between 1 and 80 characters.");
   if (!isValidEmail(email)) return error("Enter a valid email address.");
   if (password.length < 12 || password.length > 200) return error("Use a password between 12 and 200 characters.");
+  // Acceptance is enforced here, not only in the form.
+  if (!acceptTerms) return error("You must agree to the Terms of Service to create an account.");
+  if (!acknowledgePrivacy) return error("You must acknowledge the Privacy Policy to create an account.");
+  // The person must have seen the current wording. If the policies changed while the form was open, ask them to reload.
+  if (shownTermsVersion !== TERMS_VERSION || shownPrivacyVersion !== PRIVACY_VERSION) {
+    return error("Our Terms or Privacy Policy changed while this page was open. Please reload the page and review them before continuing.", 409);
+  }
   if (await limited(request, "account-signup", email, 10, 4, 60 * 60 * 1000)) {
     return error("Too many attempts. Please try again later.", 429);
   }
 
   const passwordHash = await hashAccountPassword(password);
   const account = await createOrRefreshPendingAccount({
-    id: randomUUID(), name, email, passwordHash, securityEmailOptIn, now: Date.now(),
+    id: randomUUID(), name, email, passwordHash, securityEmailOptIn,
+    termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION, now: Date.now(),
   });
   if (!account) return error("An account already exists for this email. Sign in or reset your password.", 409);
 

@@ -145,8 +145,8 @@ export default async function UpdatesPage() {
             <p className="eyebrow">Email updates</p>
             <h2>Hear about changes directly.</h2>
             <p>
-              Subscription requires email confirmation. Email delivery must be
-              configured before public sign-ups are enabled.
+              Subscribe with your email and confirm it from the message we send.
+              You can unsubscribe at any time.
             </p>
           </div>
           <NewsletterForm />

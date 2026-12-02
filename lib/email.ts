@@ -4,6 +4,10 @@ type EmailMessage = {
   text: string;
   html: string;
   replyTo?: string;
+  /** Extra mail headers, for example List-Unsubscribe on marketing emails. */
+  headers?: Record<string, string>;
+  /** Brevo tags, used to group delivery statistics (for example one tag per campaign). */
+  tags?: string[];
 };
 
 function getSender() {
@@ -30,7 +34,7 @@ export function isEmailConfigured(): boolean {
   );
 }
 
-export async function sendEmail(message: EmailMessage): Promise<void> {
+export async function sendEmail(message: EmailMessage): Promise<{ messageId: string | null }> {
   const apiKey = process.env.BREVO_API_KEY;
   const sender = getSender();
 
@@ -51,6 +55,8 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
   if (message.replyTo) {
     payload.replyTo = { email: message.replyTo };
   }
+  if (message.headers && Object.keys(message.headers).length) payload.headers = message.headers;
+  if (message.tags && message.tags.length) payload.tags = message.tags;
 
   const response = await fetch(
     "https://api.brevo.com/v3/smtp/email",
@@ -72,4 +78,7 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
       `Brevo email request failed (${response.status}): ${details.slice(0, 1000)}`
     );
   }
+
+  const result = (await response.json().catch(() => ({}))) as { messageId?: unknown };
+  return { messageId: typeof result.messageId === "string" ? result.messageId : null };
 }

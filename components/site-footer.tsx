@@ -21,7 +21,8 @@ export function SiteFooter() {
         <div className="site-footer__links">
           <span className="eyebrow">Get in touch</span>
           <Link href="/contact">Contact and inquiries</Link>
-          <Link href="/privacy">Privacy overview</Link>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Service</Link>
         </div>
       </div>
       <div className="container site-footer__bottom">

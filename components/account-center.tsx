@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/policies";
 
 type ApiResult = {
   ok?: boolean;
@@ -14,9 +15,17 @@ type ApiResult = {
     email: string;
     emailVerifiedAt: number | null;
     securityEmailOptIn: boolean;
+    termsVersion: string | null;
+    termsAcceptedAt: number | null;
+    privacyVersion: string | null;
+    privacyAcknowledgedAt: number | null;
   } | null;
   securityEmailOptIn?: boolean;
 };
+
+function formatDate(timestamp: number): string {
+  return new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(timestamp);
+}
 
 async function send(path: string, body: Record<string, unknown> = {}): Promise<ApiResult> {
   const response = await fetch(path, {
@@ -129,6 +138,16 @@ export function AccountHome() {
         <span>Email address</span>
         <strong>{account.email}</strong>
       </div>
+      <div className="account-detail">
+        <span>Policies</span>
+        {account.termsAcceptedAt && account.privacyAcknowledgedAt ? (
+          <strong>
+            Terms of Service ({account.termsVersion}) accepted on {formatDate(account.termsAcceptedAt)}. Privacy Policy ({account.privacyVersion}) acknowledged on {formatDate(account.privacyAcknowledgedAt)}.
+          </strong>
+        ) : (
+          <strong>Your account was created before policy acceptance was recorded. Read the <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link> any time.</strong>
+        )}
+      </div>
       <div className="account-preference">
         <label>
           <input
@@ -144,7 +163,7 @@ export function AccountHome() {
       </div>
       {message && <FormMessage success={ok}>{message}</FormMessage>}
       <div className="account-actions">
-        <button className="button button--quiet" type="button" onClick={() => void logout()} disabled={busy}>{busy ? "Signing out…" : "Sign out"}</button>
+        <button className="button button--quiet" type="button" onClick={() => void logout()} disabled={busy} aria-busy={busy}>{busy ? "Signing out…" : "Sign out"}</button>
       </div>
     </div>
   );
@@ -156,6 +175,8 @@ export function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [securityEmailOptIn, setSecurityEmailOptIn] = useState(false);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [acknowledgePrivacy, setAcknowledgePrivacy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessageText] = useState("");
   const [ok, setOk] = useState(false);
@@ -163,10 +184,17 @@ export function SignupForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!acceptTerms || !acknowledgePrivacy) {
+      setMessage("Please agree to the Terms of Service and acknowledge the Privacy Policy to create your account.");
+      return;
+    }
     setBusy(true);
     setMessage("");
     try {
-      const result = await send("/api/account/signup", { name, email, password, securityEmailOptIn });
+      const result = await send("/api/account/signup", {
+        name, email, password, securityEmailOptIn,
+        acceptTerms, acknowledgePrivacy, termsVersion: TERMS_VERSION, privacyVersion: PRIVACY_VERSION,
+      });
       setMessage(result.message || "Check your inbox for a verification email.", true);
       router.push(`/account/verify?email=${encodeURIComponent(email.trim().toLowerCase())}`);
     } catch (error) {
@@ -193,10 +221,17 @@ export function SignupForm() {
           <input type="checkbox" checked={securityEmailOptIn} onChange={(event) => setSecurityEmailOptIn(event.target.checked)} />
           <span>Send me occasional security tips and Claudvia security updates. I can change this preference later.</span>
         </label>
-        <button className="button button--light" type="submit" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+        <label className="account-check">
+          <input type="checkbox" checked={acceptTerms} onChange={(event) => setAcceptTerms(event.target.checked)} required />
+          <span>I agree to the <Link href="/terms" target="_blank" rel="noopener">Terms of Service</Link> (version {TERMS_VERSION}).</span>
+        </label>
+        <label className="account-check">
+          <input type="checkbox" checked={acknowledgePrivacy} onChange={(event) => setAcknowledgePrivacy(event.target.checked)} required />
+          <span>I have read and acknowledge the <Link href="/privacy" target="_blank" rel="noopener">Privacy Policy</Link> (version {PRIVACY_VERSION}).</span>
+        </label>
+        <button className="button button--light" type="submit" disabled={busy} aria-busy={busy}>{busy ? "Creating account…" : "Create account"}</button>
       </form>
       {message && <FormMessage success={ok}>{message}</FormMessage>}
-      <p className="account-footnote">By creating an account, you agree to use Claudvia responsibly. Read our <Link href="/privacy">Privacy Policy</Link>.</p>
       <p className="account-footnote">Need another verification email? <Link href={`/account/verify?email=${encodeURIComponent(email.trim().toLowerCase())}`}>Verify your email</Link>.</p>
       <p className="account-footnote">Already have an account? <Link href="/account/login">Sign in</Link>.</p>
     </div>
@@ -236,7 +271,7 @@ export function LoginForm({ notice = "" }: { notice?: string }) {
         <label className="account-field">Password
           <PasswordInput autoComplete="current-password" value={password} onChange={setPassword} />
         </label>
-        <button className="button button--light" type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+        <button className="button button--light" type="submit" disabled={busy} aria-busy={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       </form>
       {notice && !message && <FormMessage success>{notice}</FormMessage>}
       {message && <FormMessage success={ok}>{message}</FormMessage>}
@@ -294,7 +329,7 @@ export function VerificationForm({ token = "", initialEmail = "" }: { token?: st
       {token && (
         <div className="account-verification-link">
           <p>A secure verification link was opened. Confirm below to verify your email address.</p>
-          <button className="button button--light" type="button" disabled={busy} onClick={() => void finish("/api/account/verify-link", { token })}>{busy ? "Verifying…" : "Verify email address"}</button>
+          <button className="button button--light" type="button" disabled={busy} aria-busy={busy} onClick={() => void finish("/api/account/verify-link", { token })}>{busy ? "Verifying…" : "Verify email address"}</button>
         </div>
       )}
       <div className="account-divider">Or use your six-digit code</div>
@@ -305,7 +340,7 @@ export function VerificationForm({ token = "", initialEmail = "" }: { token?: st
         <label className="account-field">Verification code
           <input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} required />
         </label>
-        <button className="button button--light" type="submit" disabled={busy}>{busy ? "Checking code…" : "Verify with code"}</button>
+        <button className="button button--light" type="submit" disabled={busy} aria-busy={busy}>{busy ? "Checking code…" : "Verify with code"}</button>
       </form>
       <div className="account-resend">
         <button className="account-text-button" type="button" onClick={() => void resend()} disabled={busy || !email.trim()}>Resend verification email</button>
@@ -343,7 +378,7 @@ export function ForgotPasswordForm() {
         <label className="account-field">Email address
           <input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
         </label>
-        <button className="button button--light" type="submit" disabled={busy}>{busy ? "Sending…" : "Send reset instructions"}</button>
+        <button className="button button--light" type="submit" disabled={busy} aria-busy={busy}>{busy ? "Sending…" : "Send reset instructions"}</button>
       </form>
       {message && <FormMessage success={ok}>{message}</FormMessage>}
       <p className="account-footnote">Received a reset code? <Link href={`/account/reset-password${email.trim() ? `?email=${encodeURIComponent(email.trim().toLowerCase())}` : ""}`}>Enter it here</Link>.</p>
@@ -394,7 +429,7 @@ export function ResetPasswordForm({ token = "", initialEmail = "" }: { token?: s
           <PasswordInput autoComplete="new-password" minLength={12} value={password} onChange={setPassword} />
           <small>Use at least 12 characters.</small>
         </label>
-        <button className="button button--light" type="submit" disabled={busy}>{busy ? "Updating password…" : "Set new password"}</button>
+        <button className="button button--light" type="submit" disabled={busy} aria-busy={busy}>{busy ? "Updating password…" : "Set new password"}</button>
       </form>
       {message && <FormMessage success={ok}>{message}</FormMessage>}
       <p className="account-footnote"><Link href="/account/login">Return to sign in</Link>.</p>

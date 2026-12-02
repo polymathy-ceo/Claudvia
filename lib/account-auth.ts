@@ -13,6 +13,11 @@ export type Account = {
   emailVerifiedAt: number | null;
   securityEmailOptIn: boolean;
   securityEmailOptInAt: number | null;
+  /** Null for accounts created before acceptance was recorded. They are never back-filled. */
+  termsVersion: string | null;
+  termsAcceptedAt: number | null;
+  privacyVersion: string | null;
+  privacyAcknowledgedAt: number | null;
   createdAt: number;
   updatedAt: number;
 };
@@ -86,6 +91,10 @@ async function database(): Promise<SqlClient> {
       `);
       await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS security_email_opt_in_at BIGINT");
       await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS last_login_at BIGINT");
+      await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS terms_version TEXT");
+      await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS terms_accepted_at BIGINT");
+      await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS privacy_version TEXT");
+      await sql.query("ALTER TABLE claudvia_accounts ADD COLUMN IF NOT EXISTS privacy_acknowledged_at BIGINT");
       await sql.query("CREATE INDEX IF NOT EXISTS claudvia_account_sessions_account_idx ON claudvia_account_sessions(account_id)");
       await sql.query("CREATE INDEX IF NOT EXISTS claudvia_accounts_verified_idx ON claudvia_accounts(email_verified_at)");
       return sql;
@@ -106,6 +115,10 @@ function mapAccount(row: Row): Account {
     emailVerifiedAt: row.email_verified_at == null ? null : Number(row.email_verified_at),
     securityEmailOptIn: row.security_email_opt_in === true,
     securityEmailOptInAt: row.security_email_opt_in_at == null ? null : Number(row.security_email_opt_in_at),
+    termsVersion: row.terms_version == null ? null : String(row.terms_version),
+    termsAcceptedAt: row.terms_accepted_at == null ? null : Number(row.terms_accepted_at),
+    privacyVersion: row.privacy_version == null ? null : String(row.privacy_version),
+    privacyAcknowledgedAt: row.privacy_acknowledged_at == null ? null : Number(row.privacy_acknowledged_at),
     createdAt: Number(row.created_at),
     updatedAt: Number(row.updated_at),
   };
@@ -175,22 +188,30 @@ export async function createOrRefreshPendingAccount(input: {
   email: string;
   passwordHash: string;
   securityEmailOptIn: boolean;
+  termsVersion: string;
+  privacyVersion: string;
   now: number;
 }): Promise<Account | null> {
   const sql = await database();
   const rows = await sql.query(
     `INSERT INTO claudvia_accounts
-      (id, name, email, password_hash, security_email_opt_in, security_email_opt_in_at, created_at, updated_at)
-     VALUES ($1,$2,$3,$4,$5::boolean,CASE WHEN $5::boolean THEN $6::bigint ELSE NULL END,$6::bigint,$6::bigint)
+      (id, name, email, password_hash, security_email_opt_in, security_email_opt_in_at, created_at, updated_at,
+       terms_version, terms_accepted_at, privacy_version, privacy_acknowledged_at)
+     VALUES ($1,$2,$3,$4,$5::boolean,CASE WHEN $5::boolean THEN $6::bigint ELSE NULL END,$6::bigint,$6::bigint,
+       $7::text,$6::bigint,$8::text,$6::bigint)
      ON CONFLICT (email) DO UPDATE SET
        name = EXCLUDED.name,
        password_hash = EXCLUDED.password_hash,
        security_email_opt_in = EXCLUDED.security_email_opt_in,
        security_email_opt_in_at = CASE WHEN EXCLUDED.security_email_opt_in THEN EXCLUDED.updated_at ELSE claudvia_accounts.security_email_opt_in_at END,
+       terms_version = EXCLUDED.terms_version,
+       terms_accepted_at = EXCLUDED.terms_accepted_at,
+       privacy_version = EXCLUDED.privacy_version,
+       privacy_acknowledged_at = EXCLUDED.privacy_acknowledged_at,
        updated_at = EXCLUDED.updated_at
      WHERE claudvia_accounts.email_verified_at IS NULL
      RETURNING *`,
-    [input.id, input.name, input.email, input.passwordHash, input.securityEmailOptIn, input.now]
+    [input.id, input.name, input.email, input.passwordHash, input.securityEmailOptIn, input.now, input.termsVersion, input.privacyVersion]
   );
   return rows[0] ? mapAccount(rows[0]) : null;
 }

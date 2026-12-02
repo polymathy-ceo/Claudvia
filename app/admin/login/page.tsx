@@ -40,7 +40,7 @@ export default function AdminLoginPage() {
         <form onSubmit={submit} className="admin-form">
           <label>Email address<input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required /></label>
           <label>Password<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required /></label>
-          <button className="button button--light" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+          <button className="button button--light" disabled={busy} aria-busy={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           {message && <p className="admin-message" role="alert">{message}</p>}
         </form>
         <a className="admin-back" href="/">← Return to Claudvia</a>

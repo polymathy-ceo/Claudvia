@@ -32,7 +32,7 @@ export async function POST(request: Request) {
   if (!isValidEmail(email)) return jsonError("Enter a valid email address.", 400);
   if (message.length < 5 || message.length > 5000) return jsonError("Your message must be between 5 and 5,000 characters.", 400);
   if (!isEmailConfigured() || !process.env.CONTACT_EMAIL) {
-    return jsonError("Contact delivery is not configured yet. Please try again later.", 503);
+    return jsonError("We could not send your message right now. Please try again in a few minutes.", 503);
   }
 
   try {
