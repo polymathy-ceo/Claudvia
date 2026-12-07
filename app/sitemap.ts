@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { documentation } from "@/content/docs";
-import { updates } from "@/content/updates";
+import { listPublishedUpdates } from "@/lib/updates-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://claudvia.vercel.app";
 
   const staticPages = [
@@ -13,26 +15,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs",
     "/contact",
     "/privacy",
-    "/terms"
+    "/terms",
   ];
 
-  return [
-    ...staticPages.map((path) => ({
-      url: `${baseUrl}${path}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : 0.7
-    })),
-    ...documentation.map((doc) => ({
+  // Only published announcements are exposed in the public sitemap.
+  const publishedUpdates = await listPublishedUpdates();
+
+  const staticEntries: MetadataRoute.Sitemap = staticPages.map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : 0.7,
+  }));
+
+  const documentationEntries: MetadataRoute.Sitemap = documentation.map(
+    (doc) => ({
       url: `${baseUrl}/docs/${doc.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5
-    })),
-    ...updates.map((update) => ({
-      url: `${baseUrl}/updates/${update.slug}`,
-      lastModified: new Date(update.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.6
-    }))
+      changeFrequency: "monthly",
+      priority: 0.5,
+    })
+  );
+
+  const updateEntries: MetadataRoute.Sitemap = publishedUpdates.map(
+    (update) => ({
+      url: `${baseUrl}/updates/${encodeURIComponent(update.slug)}`,
+      lastModified: new Date(
+        update.publishedAt ?? update.updatedAt
+      ),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    })
+  );
+
+  return [
+    ...staticEntries,
+    ...documentationEntries,
+    ...updateEntries,
   ];
 }
