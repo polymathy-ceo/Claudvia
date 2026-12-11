@@ -86,7 +86,7 @@ export function SiteHeader() {
           {signedIn ? (
             <>
               <Link className="header-actions__link" href="/account">Account</Link>
-              <button className="header-actions__button" type="button" onClick={() => void signOut()}>Sign out</button>
+              <button className="header-actions__button header-actions__button--signout" type="button" onClick={() => void signOut()}>Sign out</button>
             </>
           ) : (
             <>

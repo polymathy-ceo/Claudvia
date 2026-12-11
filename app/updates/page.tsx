@@ -117,7 +117,7 @@ export default async function UpdatesPage() {
                       className="text-link announcement-read-more"
                       href={`/updates/${update.slug}`}
                     >
-                      Read full announcement <span aria-hidden="true">→</span>
+                      Read full announcement
                     </Link>
                   </article>
                 );

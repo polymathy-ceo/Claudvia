@@ -982,9 +982,9 @@ button.navigation__link { background: none; border-inline: 0; border-top: 0; fon
   --paper: #f3f5f8;
   --surface: #ffffff;
   --ink: #0c1026;
-  --accent: #2638ff;
-  --accent-deep: #1827d4;
-  --accent-wash: #e4e8ff;
+  --accent: #1f3fa8;
+  --accent-deep: #172f85;
+  --accent-wash: #e6ebf7;
   --bg: var(--paper);
   --bg-raised: var(--surface);
   --panel: var(--surface);
@@ -1199,25 +1199,25 @@ h2 { font-weight: 650; }
 /* ===== Hero visual: translucent fluid glass, no box, no card ===== */
 .hero__content > * { min-width: 0; }
 .hero__visual.hero-glass { position: relative; width: min(100%, 560px); aspect-ratio: 1; justify-self: end; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; pointer-events: none; perspective: 1200px; contain: layout style; }
-.hero-glass__glow { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(88, 118, 255, .26), rgba(170, 196, 255, .12) 55%, transparent 100%); animation: glass-breathe 11s ease-in-out infinite; }
+.hero-glass__glow { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 100, 190, .26), rgba(170, 196, 255, .12) 55%, transparent 100%); animation: glass-breathe 11s ease-in-out infinite; }
 .glass { position: absolute; display: block; will-change: transform; }
 
 /* Main flowing body: a frosted, refractive mass whose outline slowly morphs */
 .glass--body { inset: 16% 14% 14% 16%; border-radius: 58% 42% 55% 45% / 46% 56% 44% 54%;
   background:
     radial-gradient(120% 90% at 28% 20%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, 0) 46%),
-    radial-gradient(90% 70% at 78% 82%, rgba(38, 56, 255, .34) 0, rgba(38, 56, 255, 0) 62%),
+    radial-gradient(90% 70% at 78% 82%, rgba(31, 63, 168, .34) 0, rgba(31, 63, 168, 0) 62%),
     linear-gradient(140deg, rgba(255, 255, 255, .78), rgba(196, 218, 255, .46) 48%, rgba(92, 122, 255, .3));
-  box-shadow: inset 14px 18px 36px rgba(255, 255, 255, .9), inset -22px -26px 48px rgba(38, 56, 255, .2), 0 50px 90px -48px rgba(38, 56, 255, .5);
+  box-shadow: inset 14px 18px 36px rgba(255, 255, 255, .9), inset -22px -26px 48px rgba(31, 63, 168, .2), 0 50px 90px -48px rgba(31, 63, 168, .5);
   -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
   animation: glass-morph 18s ease-in-out infinite, glass-float 12s ease-in-out infinite; }
 
 /* Flowing ribbon: a translucent band that wraps the body */
 .glass--ribbon { inset: 6% 4% 20% 8%; border-radius: 50%; transform: rotateX(64deg) rotateZ(-18deg);
-  background: conic-gradient(from 20deg, rgba(255, 255, 255, .95), rgba(190, 214, 255, .35) 22%, rgba(38, 56, 255, .42) 46%, rgba(255, 255, 255, .85) 68%, rgba(150, 180, 255, .3) 86%, rgba(255, 255, 255, .95));
+  background: conic-gradient(from 20deg, rgba(255, 255, 255, .95), rgba(190, 214, 255, .35) 22%, rgba(31, 63, 168, .42) 46%, rgba(255, 255, 255, .85) 68%, rgba(150, 180, 255, .3) 86%, rgba(255, 255, 255, .95));
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 34px), #000 calc(100% - 33px), #000 calc(100% - 8px), transparent 100%);
   mask: radial-gradient(farthest-side, transparent calc(100% - 34px), #000 calc(100% - 33px), #000 calc(100% - 8px), transparent 100%);
-  filter: drop-shadow(0 12px 22px rgba(38, 56, 255, .22));
+  filter: drop-shadow(0 12px 22px rgba(31, 63, 168, .22));
   animation: ribbon-turn 32s linear infinite; }
 
 /* A second, thinner ring on a different plane for depth */
@@ -1228,7 +1228,7 @@ h2 { font-weight: 650; }
   animation: ribbon-turn-rev 44s linear infinite; }
 
 /* Small glass droplets drifting at different speeds */
-.glass--orb { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, .85) 14%, rgba(200, 220, 255, .5) 46%, rgba(70, 100, 255, .3) 100%); box-shadow: inset -6px -8px 14px rgba(38, 56, 255, .22), inset 5px 6px 10px rgba(255, 255, 255, .9), 0 18px 30px -16px rgba(38, 56, 255, .45); }
+.glass--orb { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff 0, rgba(255, 255, 255, .85) 14%, rgba(200, 220, 255, .5) 46%, rgba(70, 100, 255, .3) 100%); box-shadow: inset -6px -8px 14px rgba(31, 63, 168, .22), inset 5px 6px 10px rgba(255, 255, 255, .9), 0 18px 30px -16px rgba(31, 63, 168, .45); }
 .glass--orb-a { width: 15%; height: 15%; left: 8%; top: 30%; animation: orb-drift 13s ease-in-out infinite; }
 .glass--orb-b { width: 9%; height: 9%; right: 10%; top: 18%; animation: orb-drift 10s ease-in-out -3s infinite reverse; }
 .glass--orb-c { width: 6%; height: 6%; right: 22%; bottom: 14%; animation: orb-drift 9s ease-in-out -5s infinite; }
@@ -1283,7 +1283,7 @@ html[data-intro="skip"] .cv-intro { display: none; }
 }
 @media (hover: hover) {
   .button:not(:disabled):hover, .admin-logout:hover, .admin-text-button:hover, .admin-item-actions button:hover, .admin-filters button:hover { transform: translateY(-1px); }
-  .button--light:not(:disabled):hover { box-shadow: 0 8px 20px -10px rgba(38, 56, 255, .55); }
+  .button--light:not(:disabled):hover { box-shadow: 0 8px 20px -10px rgba(31, 63, 168, .55); }
 }
 .button:not(:disabled):active, .admin-logout:active, .admin-text-button:active, .admin-item-actions button:active,
 .admin-filters button:active, .cmp-toolbar button:active, .account-text-button:active { transform: scale(.97); transition-duration: .06s; }
@@ -1369,7 +1369,7 @@ button[aria-busy="true"]::after {
 
 /* ---- Polish pass 1: tighter rhythm, calmer hero, sticky header, finer cards ---- */
 .site-header { position: sticky; top: 0; background: rgba(243, 245, 248, .86); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
-.hero { background: radial-gradient(900px 520px at 88% 8%, rgba(38, 56, 255, .09), transparent 62%), radial-gradient(700px 420px at 4% 100%, rgba(38, 56, 255, .05), transparent 60%), var(--paper); }
+.hero { background: radial-gradient(900px 520px at 88% 8%, rgba(31, 63, 168, .09), transparent 62%), radial-gradient(700px 420px at 4% 100%, rgba(31, 63, 168, .05), transparent 60%), var(--paper); }
 .hero__content { padding-top: clamp(44px, 7vw, 92px); padding-bottom: clamp(48px, 7vw, 96px); }
 .hero h1 { max-width: 14ch; margin-bottom: 24px; font-size: clamp(44px, 7.2vw, 96px); line-height: .98; letter-spacing: -.05em; }
 .hero__description { max-width: 540px; margin-bottom: 30px; }
@@ -1395,3 +1395,11 @@ button[aria-busy="true"]::after {
   .hero__visual.hero-glass { width: min(86%, 320px); margin-inline: auto; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .principle-card, .update-card, .button { transition: none; } .principle-card:hover, .update-card:hover, .button:hover { transform: none; } }
+
+/* ---- Polish pass 2: calmer blue, quieter headings, no arrows, lighter mobile header ---- */
+h1, h2, h3 { font-weight: 600; letter-spacing: -.03em; }
+.hero h1 { font-weight: 600; letter-spacing: -.04em; }
+h2 span { color: #5a6485; }
+.text-link { gap: 0; }
+.update-card img { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 1024px) { .header-actions__button--signout { display: none; } }

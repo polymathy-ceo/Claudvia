@@ -120,7 +120,7 @@ export function AccountHome() {
       <div className="account-card">
         <p className="account-card__intro">Create a Claudvia account to be ready for future products, services and member features.</p>
         <div className="account-actions">
-          <Link className="button button--light" href="/account/signup">Create an account <span aria-hidden="true">→</span></Link>
+          <Link className="button button--light" href="/account/signup">Create an account</Link>
           <Link className="button button--quiet" href="/account/login">Sign in</Link>
         </div>
         {message && <FormMessage success={ok}>{message}</FormMessage>}
