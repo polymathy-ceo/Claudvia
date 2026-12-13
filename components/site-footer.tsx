@@ -13,6 +13,7 @@ export function SiteFooter() {
         <div className="site-footer__links">
           <span className="eyebrow">Explore</span>
           <Link href="/about">About Claudvia</Link>
+          <Link href="/founder">Founder</Link>
           <Link href="/ecosystem">Ecosystem status</Link>
           <Link href="/updates">Company updates</Link>
           <Link href="/docs">Documentation</Link>

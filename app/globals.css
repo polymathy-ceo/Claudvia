@@ -1452,3 +1452,28 @@ h2 span { color: #5a6485; }
 .chat .bubble--me, .chat .bubble--me p, .chat .bubble--me time, .chat .bubble--me .bubble__meta { color: #fff; }
 .chat .bubble--them p, .chat .bubble--them strong { color: var(--ink); }
 .chat .bubble--them time { color: var(--muted); opacity: 1; }
+
+/* ---- Founder page ---- */
+.founder-hero { padding-bottom: 0; background: radial-gradient(900px 520px at 88% 8%, rgba(31, 63, 168, .09), transparent 62%), var(--paper); }
+.founder-hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
+.founder-hero .page-hero__inner { padding-bottom: clamp(48px, 7vw, 96px); }
+.founder-hero h1 { max-width: 12ch; margin-bottom: 10px; }
+.founder-hero__role { margin: 0 0 20px !important; color: var(--accent) !important; font-size: 18px !important; font-weight: 600; }
+.founder-hero .button-row { margin-top: 28px; }
+.founder-hero__art { align-self: end; justify-self: center; width: min(100%, 440px); margin-bottom: -2px; }
+.founder-hero__art img { display: block; width: 100%; height: auto; }
+.founder-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.founder-project { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 1px 2px rgba(12, 16, 38, .05), 0 14px 30px -22px rgba(12, 16, 38, .28); }
+.founder-project__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.founder-project h3 { margin: 0; font-size: 22px; }
+.founder-project p { margin: 0; color: var(--muted); font-size: 15px; }
+.founder-project .text-link { margin-top: auto; }
+.founder-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) {
+  .founder-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .founder-hero__art { order: -1; width: min(72%, 300px); margin-top: 8px; }
+  .founder-hero .page-hero__inner { padding-bottom: 44px; }
+  .founder-projects, .founder-values { grid-template-columns: minmax(0, 1fr); }
+  .founder-values article, .founder-values article:nth-child(odd), .founder-values article:nth-child(even) { margin: 0; padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .founder-values article:last-child { border-bottom: 0; }
+}
