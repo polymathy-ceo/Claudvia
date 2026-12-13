@@ -1403,3 +1403,25 @@ h2 span { color: #5a6485; }
 .text-link { gap: 0; }
 .update-card img { aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
 @media (max-width: 1024px) { .header-actions__button--signout { display: none; } }
+
+/* ---- Polish pass 3: contact page ---- */
+.contact-layout { align-items: start; }
+.contact-sidebar h2 { margin-bottom: 22px; }
+.contact-topics { margin: 0 0 26px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.contact-topics li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.contact-topics h3 { margin: 0 0 4px; font-size: 18px; }
+.contact-topics p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.contact-sidebar__note { border: 0; padding: 0; max-width: 420px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.contact-email { margin-top: 22px; gap: 4px; color: var(--muted); font-size: 14px; }
+.contact-email a { font-size: 17px; font-weight: 600; color: var(--accent); }
+.contact-card { background: var(--surface); box-shadow: 0 1px 2px rgba(12, 16, 38, .05), 0 24px 48px -32px rgba(12, 16, 38, .3); }
+.contact-card > h2 { margin-bottom: 24px; font-size: 26px; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.field-hint { text-align: right; font-size: 12px; }
+.contact-form > .button { align-self: stretch; justify-content: center; }
+.form-message--error { padding: 12px 14px; border-radius: 10px; background: #fdecec; color: #8a1c1c; font-size: 14px; }
+.contact-done { display: grid; gap: 12px; justify-items: start; padding: 8px 0; }
+.contact-done h3 { margin: 4px 0 0; font-size: 24px; }
+.contact-done p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 44ch; }
+.contact-done__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); font-size: 20px; font-weight: 700; }
+@media (min-width: 641px) { .contact-form > .button { align-self: flex-start; min-width: 180px; } }

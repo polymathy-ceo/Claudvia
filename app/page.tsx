@@ -22,13 +22,13 @@ export default async function HomePage() {
             <p className="eyebrow">An independent technology venture</p>
             <h1>Technology built with <span>intent.</span></h1>
             <p className="hero__description">
-              Claudvia is being built around useful software, digital products, developer tools, and technology infrastructure that can grow with the needs of the people who use it.
+              Claudvia builds useful software, digital products and developer tools, with the longer-term aim of owning more of the infrastructure behind them.
             </p>
             <div className="button-row">
               <Link className="button button--light" href="/about">Discover Claudvia</Link>
               <Link className="button button--quiet" href="/ecosystem">Explore the ecosystem</Link>
             </div>
-            <p className="hero__note">Early-stage development. We state openly what is available today.</p>
+            <p className="hero__note">Early stage. We say plainly what is available today.</p>
           </div>
           <div className="hero__visual hero-glass" aria-hidden="true">
             <span className="hero-glass__glow" />
@@ -49,8 +49,8 @@ export default async function HomePage() {
             <h2>Build the right things.<br /><span>Build them to last.</span></h2>
           </div>
           <div className="intro-copy">
-            <p>Our goal is to develop technology that solves real problems and earns trust through clarity, useful design, and dependable engineering.</p>
-            <p>We are starting with a clear company foundation. Products and services will be introduced as they become real—not as promises on a roadmap.</p>
+            <p>We want to build technology that solves real problems and earns trust through clear communication, useful design and dependable engineering.</p>
+            <p>We are starting with a solid company foundation. Products and services will be introduced when they are real, not announced as promises.</p>
             <Link className="text-link" href="/ecosystem">See what is current and what is planned</Link>
           </div>
         </div>
@@ -79,11 +79,11 @@ export default async function HomePage() {
           <div className="ecosystem-preview__copy">
             <p className="eyebrow">The ecosystem</p>
             <h2>Start with the foundation.<br /><span>Expand with purpose.</span></h2>
-            <p>Claudvia’s longer-term direction includes software, developer tooling, APIs, and infrastructure. Each area will be described clearly as it moves from research to active development and, if ready, public availability.</p>
+            <p>Claudvia’s longer-term direction includes software, developer tools, APIs and infrastructure. Each area will be described plainly as it moves from research to development and, when ready, to public availability.</p>
             <Link className="text-link" href="/ecosystem">View ecosystem status</Link>
           </div>
           <div className="status-list">
-            <div className="status-list__item"><span className="status-list__index">01</span><div><h3>Company website</h3><p>The current foundation project</p></div><span className="status-label status-label--current">In development</span></div>
+            <div className="status-list__item"><span className="status-list__index">01</span><div><h3>Company website</h3><p>The current foundation project</p></div><span className="status-label status-label--current">Live</span></div>
             <div className="status-list__item"><span className="status-list__index">02</span><div><h3>Developer platform</h3><p>Code hosting and collaboration concepts</p></div><span className="status-label">Future exploration</span></div>
             <div className="status-list__item"><span className="status-list__index">03</span><div><h3>Hosting and infrastructure</h3><p>Long-term systems research</p></div><span className="status-label">Future exploration</span></div>
             <div className="status-list__item"><span className="status-list__index">04</span><div><h3>Claudvia SMS</h3><p>Messaging and OTP APIs</p></div><span className="status-label">Future exploration</span></div>
@@ -94,7 +94,7 @@ export default async function HomePage() {
       <section className="section section--bordered section--updates">
         <div className="container">
           <div className="section-heading">
-            <div><p className="eyebrow">From Claudvia</p><h2>Updates, when there is something to share.</h2></div>
+            <div><p className="eyebrow">From Claudvia</p><h2>News from Claudvia.</h2></div>
           </div>
           {latestUpdates.length ? (
             <div className="update-grid">
@@ -133,7 +133,7 @@ export default async function HomePage() {
           <div className="newsletter-panel__copy">
             <p className="eyebrow">Stay informed</p>
             <h2>Only meaningful updates.</h2>
-            <p>Receive occasional company announcements by email. No account is needed, and every message will include an unsubscribe option.</p>
+            <p>Get occasional company announcements by email. You do not need an account, and every message includes an unsubscribe link.</p>
           </div>
           <div className="newsletter-panel__form"><NewsletterForm compact /></div>
         </div>
