@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -9,7 +9,15 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [feedback, setFeedback] = useState("");
-  const [sent, setSent] = useState<{ name: string; email: string } | null>(null);
+  const [sent, setSent] = useState<{ name: string; email: string; subject: string; message: string; time: string } | null>(null);
+  const [replied, setReplied] = useState(false);
+
+  useEffect(() => {
+    if (!sent) { setReplied(false); return; }
+    const calm = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setReplied(true), calm ? 0 : 1400);
+    return () => window.clearTimeout(timer);
+  }, [sent]);
   const [busy, setBusy] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -24,7 +32,7 @@ export function ContactForm() {
       });
       const data = (await response.json()) as { ok?: boolean; message?: string };
       if (response.ok) {
-        setSent({ name: name.trim().split(" ")[0] || "there", email: email.trim() });
+        setSent({ name: name.trim().split(" ")[0] || "there", email: email.trim(), subject, message: message.trim(), time: new Date().toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" }) });
         setName(""); setEmail(""); setSubject("General inquiry"); setMessage(""); setWebsite("");
       } else {
         setFeedback(data.message || "We couldn't send your message. Please try again.");
@@ -38,10 +46,25 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="contact-done" role="status">
-        <span className="contact-done__mark" aria-hidden="true">✓</span>
-        <h3>Message sent</h3>
-        <p>Thank you, {sent.name}. We will reply to {sent.email}. If it does not arrive, check your spam folder.</p>
+      <div className="chat" role="log" aria-live="polite" aria-label="Your conversation with Claudvia">
+        <div className="chat__head"><span className="chat__avatar" aria-hidden="true">C</span><div><strong>Claudvia</strong><span>Contact</span></div></div>
+        <div className="chat__body">
+          <div className="bubble bubble--me">
+            <span className="bubble__meta">{sent.subject}</span>
+            <p>{sent.message}</p>
+            <time>{sent.time}</time>
+          </div>
+          {replied ? (
+            <div className="bubble bubble--them">
+              <p>Hi {sent.name}, thank you for contacting Claudvia.</p>
+              <p>We have received your message and will reply to <strong>{sent.email}</strong>. If you do not see our reply, please check your spam folder.</p>
+              <p>We appreciate your interest in what we are building.</p>
+              <time>Claudvia team</time>
+            </div>
+          ) : (
+            <div className="bubble bubble--them bubble--typing" aria-label="Claudvia is typing"><span /><span /><span /></div>
+          )}
+        </div>
         <button className="button button--quiet" type="button" onClick={() => setSent(null)}>Send another message</button>
       </div>
     );

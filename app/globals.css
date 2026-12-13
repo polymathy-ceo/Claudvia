@@ -1425,3 +1425,30 @@ h2 span { color: #5a6485; }
 .contact-done p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 44ch; }
 .contact-done__mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); font-size: 20px; font-weight: 700; }
 @media (min-width: 641px) { .contact-form > .button { align-self: flex-start; min-width: 180px; } }
+
+/* ---- Contact: chat-style confirmation ---- */
+.chat { display: grid; gap: 18px; }
+.chat__head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.chat__head strong { display: block; font-size: 16px; line-height: 1.2; }
+.chat__head span:not(.chat__avatar) { color: var(--muted); font-size: 13px; }
+.chat__avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; }
+.chat__body { display: grid; gap: 14px; min-height: 200px; align-content: start; }
+.bubble { max-width: 88%; padding: 12px 16px; border-radius: 18px; font-size: 15px; line-height: 1.6; animation: bubble-in .32s ease both; }
+.bubble p { margin: 0 0 8px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bubble p:last-of-type { margin-bottom: 4px; }
+.bubble time, .bubble__meta { display: block; font-size: 12px; opacity: .72; }
+.bubble__meta { margin-bottom: 6px; font-weight: 600; }
+.bubble--me { justify-self: end; background: var(--accent); color: #fff; border-bottom-right-radius: 5px; }
+.bubble--me time { text-align: right; }
+.bubble--them { justify-self: start; background: var(--accent-wash); color: var(--ink); border-bottom-left-radius: 5px; }
+.bubble--typing { display: inline-flex; gap: 5px; align-items: center; padding: 15px 18px; }
+.bubble--typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .45; animation: typing 1s ease-in-out infinite; }
+.bubble--typing span:nth-child(2) { animation-delay: .15s; }
+.bubble--typing span:nth-child(3) { animation-delay: .3s; }
+.chat > .button { justify-self: start; }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes typing { 0%, 100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bubble, .bubble--typing span { animation: none; } }
+.chat .bubble--me, .chat .bubble--me p, .chat .bubble--me time, .chat .bubble--me .bubble__meta { color: #fff; }
+.chat .bubble--them p, .chat .bubble--them strong { color: var(--ink); }
+.chat .bubble--them time { color: var(--muted); opacity: 1; }
