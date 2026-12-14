@@ -63,6 +63,15 @@ export default function FounderPage() {
       <section className="section section--bordered">
         <div className="container">
           <div className="section-heading"><div><p className="eyebrow">Current work</p><h2>What is being built.</h2></div></div>
+          <article className="founder-feature">
+            <div className="founder-feature__copy">
+              <div className="founder-project__head"><h3>TournaFlip</h3><span className="status-label status-label--current">Live</span></div>
+              <p className="founder-feature__line">Find a tournament. Or run your own.</p>
+              <p>A platform for mobile game tournaments. Players create an account, add their game IDs and enter tournaments. People who want to run their own can apply to become a host.</p>
+              <a className="button button--light" href="https://tournaflip.vercel.app" rel="noopener">Visit TournaFlip</a>
+            </div>
+            <div className="founder-feature__art"><img src="/tournaflip-art.webp" width={1200} height={800} loading="lazy" alt="Illustration of a tournament bracket with player cards connected by lines" /></div>
+          </article>
           <div className="founder-projects">
             {projects.map((project) => (
               <article className="founder-project" key={project.title}>
