@@ -1,3 +1,0 @@
-// Plain module (not a client component) so the server layout can inline this string.
-/** Runs before the first paint. Hides the loader for pages already opened in this tab, unless the page was reloaded. */
-export const PAGE_LOADER_SCRIPT = "(function(){var d=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0];var re=n&&n.type==='reload';if(re)sessionStorage.removeItem('cv-visited');var v=JSON.parse(sessionStorage.getItem('cv-visited')||'[]');var m=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(m||v.indexOf(location.pathname)>-1||d.getAttribute('data-intro')!=='skip')d.setAttribute('data-pl','skip')}catch(e){d.setAttribute('data-pl','skip')}})();";

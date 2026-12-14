@@ -1487,18 +1487,3 @@ h2 span { color: #5a6485; }
 .founder-feature .button { margin-top: 6px; }
 .founder-feature__art img { display: block; width: 100%; height: auto; }
 @media (max-width: 860px) { .founder-feature { grid-template-columns: minmax(0, 1fr); } .founder-feature__art { order: -1; } }
-
-/* ---- Page loader: a circular ring around the mark, once per page ---- */
-.pl { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: rgba(243, 245, 248, .95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 1; transition: opacity .3s ease; animation: pl-failsafe 0s linear 10s forwards; }
-.pl--leave { opacity: 0; pointer-events: none; }
-.pl--off, html[data-pl="skip"] .pl { display: none; }
-.pl__stage { position: relative; display: grid; place-items: center; width: 92px; height: 92px; }
-.pl__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: pl-rotate 1.7s linear infinite; }
-.pl__ring circle { fill: none; stroke: #1f3fa8; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 1, 300; animation: pl-dash 1.6s ease-in-out infinite, pl-color 4.8s ease-in-out infinite; }
-.pl__mark { width: 40px; height: 40px; fill: none; stroke: var(--ink, #0c1026); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: pl-breathe 1.8s ease-in-out infinite; }
-@keyframes pl-rotate { to { transform: rotate(360deg); } }
-@keyframes pl-dash { 0% { stroke-dasharray: 1, 300; stroke-dashoffset: 0; } 50% { stroke-dasharray: 190, 300; stroke-dashoffset: -75; } 100% { stroke-dasharray: 190, 300; stroke-dashoffset: -272; } }
-@keyframes pl-color { 0%, 100% { stroke: #1f3fa8; } 50% { stroke: #7b93e6; } }
-@keyframes pl-breathe { 50% { transform: scale(.9); opacity: .78; } }
-@keyframes pl-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-@media (prefers-reduced-motion: reduce) { .pl { display: none; } }
