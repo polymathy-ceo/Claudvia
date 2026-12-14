@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { PageLoader } from "@/components/page-loader";
+import { PAGE_LOADER_SCRIPT } from "@/lib/page-loader-script";
 import { Inter_Tight, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
@@ -105,6 +107,10 @@ export default function RootLayout({
               "(function(){var d=document.documentElement;try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r||sessionStorage.getItem('cv-intro')){d.setAttribute('data-intro','skip')}else{sessionStorage.setItem('cv-intro','1')}}catch(e){d.setAttribute('data-intro','skip')}})();"
           }}
         />
+
+        <script id="claudvia-page-loader-gate" dangerouslySetInnerHTML={{ __html: PAGE_LOADER_SCRIPT }} />
+        <PageLoader />
+        <noscript><style>{".pl{display:none}"}</style></noscript>
 
         <div className="cv-intro" aria-hidden="true">
           <div className="cv-intro__inner">
